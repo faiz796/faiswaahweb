@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faiz Kaltus</title>
+<style>
+/* LOADING SCREEN */
+#loader{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;color:white;font-size:28px;z-index:9999;}
+/* GENERAL */
+body{margin:0;padding:0;font-family:Arial,sans-serif;color:white;background:url("background.png") no-repeat center center fixed;background-size:cover;transition:background-color 0.5s,color 0.5s;scroll-behavior:smooth;}
+body.light-mode{color:black;background-color:#f2f2f2;}
+header{background:rgba(0,0,0,0.6);padding:25px;text-align:center;font-size:32px;font-weight:bold;letter-spacing:2px;transition:background 0.5s,color 0.5s;}
+body.light-mode header{background:rgba(220,220,220,0.6);color:black;}
+/* MENU */
+nav{background:rgba(0,0,0,0.75);padding:15px;text-align:center;position:sticky;top:0;z-index:999;}
+nav a{color:#00ccff;margin:0 15px;text-decoration:none;font-size:18px;font-weight:bold;}
+nav a:hover{color:#00ffaa;text-decoration:underline;}
+body.light-mode nav{background:rgba(200,200,200,0.85);}
+body.light-mode nav a{color:#0077aa;}
+body.light-mode nav a:hover{color:#005577;}
+/* SECTIONS */
+.section{background:rgba(0,0,0,0.55);margin:20px;padding:20px;border-radius:10px;backdrop-filter:blur(4px);transition:background 0.5s,color 0.5s;}
+body.light-mode .section{background:rgba(255,255,255,0.7);color:black;}
+h2{text-align:center;}
+p{font-size:18px;line-height:1.6;}
+/* PICTURES */
+.pics{display:flex;gap:20px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+.pic-box{background:rgba(255,255,255,0.15);padding:15px;border-radius:10px;text-align:center;width:250px;transition:0.3s;cursor:pointer;}
+.pic-box:hover{transform:scale(1.05);}
+.pic-box img{width:100%;border-radius:10px;}
+.download-btn{margin-top:10px;padding:10px 20px;background:#00ccff;border:none;font-size:16px;border-radius:5px;cursor:pointer;font-weight:bold;}
+.download-btn:hover{background:#0088aa;}
+/* MODAL */
+.modal{display:none;position:fixed;z-index:1000;padding-top:60px;left:0;top:0;width:100%;height:100%;overflow:auto;background: rgba(0,0,0,0.9);}
+.modal-content{margin:auto;display:block;max-width:90%;}
+.close{position:absolute;top:20px;right:35px;color:#fff;font-size:40px;font-weight:bold;cursor:pointer;}
+.close:hover{color:#bbb;}
+/* CONTACT */
+.contact{text-align:center;padding:10px;}
+.social a{color:#00ccff;font-size:20px;margin:0 10px;text-decoration:none;}
+.social a:hover{color:#00ffaa;}
+.contact form{display:flex;flex-direction:column;max-width:400px;margin:auto;}
+.contact input,.contact textarea{margin:5px 0;padding:10px;border-radius:5px;border:none;}
+.contact input[type="submit"]{background:#00ccff;font-weight:bold;cursor:pointer;}
+.contact input[type="submit"]:hover{background:#0088aa;}
+/* FOOTER */
+footer{background:rgba(0,0,0,0.75);padding:15px;text-align:right;font-size:14px;transition:background 0.5s,color 0.5s;}
+body.light-mode footer{background:rgba(220,220,220,0.85);color:black;}
+.sign{font-family:"Courier New",monospace;font-size:16px;font-weight:bold;}
+/* LIGHT/DARK BUTTON */
+#modeBtn{position:fixed;top:10px;right:10px;padding:10px 15px;background:#00ccff;border:none;border-radius:5px;cursor:pointer;font-weight:bold;z-index:1000;}
+#modeBtn:hover{background:#0088aa;}
+/* RESPONSIVE */
+@media(max-width:600px){.pics{flex-direction:column;align-items:center;} header{font-size:24px;} nav a{font-size:16px;}}
+
+/* FADE ANIMATION */
+.fade{opacity:0;animation:fadeIn 1s forwards;}
+@keyframes fadeIn{to{opacity:1;}}
+</style>
+</head>
+<body class="fade">
+
+<!-- LOADING SCREEN -->
+<div id="loader">Loading...</div>
+<script>setTimeout(()=>{document.getElementById("loader").style.display="none";},1500);</script>
+
+<!-- LIGHT/DARK MODE -->
+<button id="modeBtn" onclick="document.body.classList.toggle('light-mode')">Toggle Light/Dark</button>
+
+<!-- MENU -->
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About Me</a>
+<a href="#pics">Pictures</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- HEADER -->
+<header id="home">Faiz Kaltus</header>
+
+<!-- ABOUT -->
+<div class="section fade" id="about">
+<h2>About Me / Kuhusu Mimi</h2>
+<p><b>English:</b><br>My name is Faiz, a passionate student exploring Programming Technology and Ethical Hacking. I build projects and learn modern tech.</p>
+<p><b>Kiswahili:</b><br>Mimi ni Faiz, mwanafunzi anayejifunza Programming Technology na Ethical Hacking. Lengo langu ni kujifunza teknolojia za kisasa na kuunda miradi halisi.</p>
+
+<!-- FAIZ MORE DETAIL BUTTON -->
+<button class="download-btn" onclick="openStoryModal()">Faiz More Detail</button>
+</div>
+
+<!-- STORY MODAL -->
+<div id="storyModal" class="modal">
+<span class="close" onclick="closeStoryModal()">&times;</span>
+<div class="modal-content" style="background:rgba(0,0,0,0.9); color:white; padding:20px; border-radius:10px; max-width:700px; font-size:18px; margin-top:50px;">
+<h2>Faiz’s Story</h2>
+<p>
+Hello! My name is Faiz, a young and curious mind eager to explore the vast world of technology.  
+Even at a young age, I have been fascinated by computers, programming, and the secrets behind ethical hacking.  
+I spend my days learning new skills, experimenting with projects, and improving my knowledge every single day.  
+Though I’m still young, I have already achieved small milestones that give me confidence to aim higher.  
+My journey is just beginning, and I believe that with determination, creativity, and ethical practice, I can make a big impact in the world of technology.  
+This is the story of my passion, my learning, and my dream to become an expert ethical hacker while inspiring others to follow their curiosity.
+</p>
+</div>
+</div>
+
+<!-- PICTURES -->
+<div class="section fade" id="pics">
+<h2>Pictures / Picha</h2>
+<div class="pics">
+<div class="pic-box" onclick="openModal('picha1.png')">
+<img src="picha1.png" alt="picha1">
+<button class="download-btn" onclick="downloadFile('picha1.png'); event.stopPropagation();">Test Faiz Project</button>
+</div>
+<div class="pic-box" onclick="openModal('picha2.png')">
+<img src="picha2.png" alt="picha2">
+<button class="download-btn" onclick="downloadFile('picha2.png'); event.stopPropagation();">Test Faiz Project</button>
+</div>
+</div>
+</div>
+
+<!-- PICTURE MODAL -->
+<div id="myModal" class="modal">
+<span class="close" onclick="closeModal()">&times;</span>
+<img class="modal-content" id="modalImg">
+</div>
+
+<!-- CONTACT -->
+<div class="contact fade" id="contact">
+<p><b>Phone:</b> 0689560183</p>
+<p><b>WhatsApp:</b> <a href="#">Message Faiz</a></p>
+<div class="social">
+<a href="#">WhatsApp</a>
+<a href="#">Instagram</a>
+<a href="#">Facebook</a>
+</div>
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Your Message"></textarea>
+<input type="submit" value="Send Message">
+</form>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgmusic" src="music.mp3" autoplay loop></audio>
+
+<!-- FOOTER -->
+<footer>
+<p>Haki zote zimehifadhiwa © 2025</p>
+<p>Manager: Mwanne Faiz Ngelula</p>
+<p class="sign">—✦ F. Ngelula ✦—</p>
+</footer>
+
+<script>
+// DOWNLOAD FUNCTION
+function downloadFile(filename){const link=document.createElement("a"); link.href=filename; link.download=filename; link.click();}
+
+// PICTURE MODAL FUNCTIONS
+function openModal(src){document.getElementById("myModal").style.display="block";document.getElementById("modalImg").src=src;}
+function closeModal(){document.getElementById("myModal").style.display="none";}
+
+// STORY MODAL FUNCTIONS
+function openStoryModal(){document.getElementById("storyModal").style.display="block";}
+function closeStoryModal(){document.getElementById("storyModal").style.display="none";}
+</script>
+
+</body>
+</html>
